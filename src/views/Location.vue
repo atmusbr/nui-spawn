@@ -21,7 +21,9 @@ const selectLocation = (index) => {
     <Transition name="fade-left" appear>
       <div class="max-h-[90%] flex flex-col gap-8 pl-32">
         <h1 class="w-80 text-4xl font-extrabold">SELEÇÃO DE LOCALIZAÇÃO</h1>
-        <div class="w-80 overflow-hidden overflow-y-auto scrollbar-hide space-y-3">
+        <div
+          class="w-80 overflow-hidden overflow-y-auto scrollbar-hide space-y-3"
+        >
           <div
             v-for="(loc, index) in settings.locations"
             :key="index"

@@ -48,8 +48,12 @@ const create = () => {
             lastname
           />
           <div class="relative flex items-stretch gap-2 bg-from/60 rounded-lg">
-            <div class="py-4 pl-4 flex items-center justify-center gap-1 pointer-events-none">
-              <People :class="['size-4 min-w-4', theme.grayscale ? '' : 'text-main']" />
+            <div
+              class="py-4 pl-4 flex items-center justify-center gap-1 pointer-events-none"
+            >
+              <People
+                :class="['size-4 min-w-4', theme.grayscale ? '' : 'text-main']"
+              />
               <span class="text-sm text-white/50">Gênero:</span>
             </div>
             <div class="flex-1 p-1">

@@ -38,7 +38,10 @@ const color = (type) =>
       <div class="absolute bottom-0 left-0 w-full h-1 bg-from/20">
         <div
           class="w-0 h-full animate-progress"
-          :style="{ backgroundColor: color(toast.type), '--timeout': `${toast.timeout}ms` }"
+          :style="{
+            backgroundColor: color(toast.type),
+            '--timeout': `${toast.timeout}ms`,
+          }"
         ></div>
       </div>
     </li>

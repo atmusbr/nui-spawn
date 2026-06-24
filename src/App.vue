@@ -69,7 +69,13 @@ useNuiEvent("Close", () => {
 
 onMounted(() => {
   registerTheme({
-    main: { rgb: true, fromTo: true, grayscaleCheck: true, hover: true, default: "#5865f2" },
+    main: {
+      rgb: true,
+      fromTo: true,
+      grayscaleCheck: true,
+      hover: true,
+      default: "#5865f2",
+    },
     mainText: { rgb: true, default: "#ffffff" },
     currency: { variable: "currency", default: "$" },
     "accept-letter": { rgb: true, default: "#dcffe9" },
@@ -108,7 +114,9 @@ onMounted(() => {
           <div
             :class="[
               'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
           <Logo
@@ -120,7 +128,9 @@ onMounted(() => {
           <div
             :class="[
               'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
         </div>
@@ -141,7 +151,9 @@ onMounted(() => {
           <div
             :class="[
               'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
           <Logo
@@ -153,7 +165,9 @@ onMounted(() => {
           <div
             :class="[
               'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
         </div>
@@ -171,7 +185,9 @@ onMounted(() => {
       <p class="text-center text-white/50">
         Deseja liberar o ped personalizado por
         <span class="font-medium text-white">
-          <Gemstone class="size-4 inline -mt-1 mr-1" />{{ money(pedPrice) }}</span
+          <Gemstone class="size-4 inline -mt-1 mr-1" />{{
+            money(pedPrice)
+          }}</span
         >?
       </p>
     </Dialog>

@@ -10,8 +10,12 @@ export const useSettingsStore = defineStore("settings", () => {
   const characters = ref([]);
   const selectedLocation = ref(0);
   const selectedCharacter = ref(0);
-  const character = computed(() => characters.value[selectedCharacter.value] || null);
-  const location = computed(() => locations.value[selectedLocation.value] || null);
+  const character = computed(
+    () => characters.value[selectedCharacter.value] || null,
+  );
+  const location = computed(
+    () => locations.value[selectedLocation.value] || null,
+  );
 
   return {
     display,

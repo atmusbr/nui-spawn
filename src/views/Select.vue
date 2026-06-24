@@ -49,10 +49,7 @@ const choose = () => {
     fetchNui("CharacterChosen", { Passport: settings.character.Passport });
 };
 const selectCharacter = (index) => {
-  if (
-    settings.characters[index] &&
-    settings.selectedCharacter !== index
-  ) {
+  if (settings.characters[index] && settings.selectedCharacter !== index) {
     settings.selectedCharacter = index;
     if (settings.character)
       fetchNui("SwitchCharacter", { Passport: settings.character.Passport });
@@ -106,7 +103,9 @@ onMounted(() => {
           </div>
         </Transition>
       </div>
-      <div class="flex-1 overflow-hidden flex items-stretch justify-between px-32">
+      <div
+        class="flex-1 overflow-hidden flex items-stretch justify-between px-32"
+      >
         <Transition name="fade-left" appear>
           <div
             v-if="settings.display"
@@ -140,7 +139,12 @@ onMounted(() => {
                 @click="goCreate"
               >
                 <p>Criar um novo personagem</p>
-                <Plus :class="['size-5', theme.grayscale ? 'text-white/60' : 'text-main']" />
+                <Plus
+                  :class="[
+                    'size-5',
+                    theme.grayscale ? 'text-white/60' : 'text-main',
+                  ]"
+                />
               </div>
               <div
                 v-else
@@ -153,13 +157,17 @@ onMounted(() => {
                   >
                     Comprar slot extra
                   </p>
-                  <p class="transition-opacity group-hover:opacity-0">Slot bloqueado</p>
+                  <p class="transition-opacity group-hover:opacity-0"
+                    >Slot bloqueado</p
+                  >
                 </div>
                 <div class="relative text-white/50">
                   <LockOpen
                     class="size-5 min-w-5 absolute top-0 left-0 opacity-0 transition-opacity group-hover:opacity-100"
                   />
-                  <Lock class="size-5 min-w-5 transition-opacity group-hover:opacity-0" />
+                  <Lock
+                    class="size-5 min-w-5 transition-opacity group-hover:opacity-0"
+                  />
                 </div>
               </div>
             </div>
@@ -170,7 +178,12 @@ onMounted(() => {
                 @click="goCreate"
               >
                 <p>Criar um novo personagem</p>
-                <Plus :class="['size-5', theme.grayscale ? 'text-white/60' : 'text-main']" />
+                <Plus
+                  :class="[
+                    'size-5',
+                    theme.grayscale ? 'text-white/60' : 'text-main',
+                  ]"
+                />
               </div>
               <div
                 v-else
@@ -183,26 +196,34 @@ onMounted(() => {
                   >
                     Comprar slot extra
                   </p>
-                  <p class="transition-opacity group-hover:opacity-0">Slot bloqueado</p>
+                  <p class="transition-opacity group-hover:opacity-0"
+                    >Slot bloqueado</p
+                  >
                 </div>
                 <div class="relative text-white/50">
                   <LockOpen
                     class="size-5 min-w-5 absolute top-0 left-0 opacity-0 transition-opacity group-hover:opacity-100"
                   />
-                  <Lock class="size-5 min-w-5 transition-opacity group-hover:opacity-0" />
+                  <Lock
+                    class="size-5 min-w-5 transition-opacity group-hover:opacity-0"
+                  />
                 </div>
               </div>
             </div>
           </div>
         </Transition>
         <Transition name="fade-right" appear>
-          <div v-if="settings.display" class="flex flex-col items-stretch w-80 pt-3 relative">
+          <div
+            v-if="settings.display"
+            class="flex flex-col items-stretch w-80 pt-3 relative"
+          >
             <div class="bg-from/60 rounded-lg p-4 space-y-2">
               <Item title="Tipo sanguíneo" :icon="Blood">{{
                 settings.character?.Blood || ""
               }}</Item>
               <Item title="Banco" :icon="Bank"
-                >{{ theme.currency }}{{ money(settings.character?.Bank || 0) }}</Item
+                >{{ theme.currency
+                }}{{ money(settings.character?.Bank || 0) }}</Item
               >
               <Item title="Tempo jogado" :icon="Timer">{{
                 playing(settings.character?.Playing || 0)
@@ -219,7 +240,9 @@ onMounted(() => {
               class="mt-2 bg-from/60 rounded-lg p-4 space-y-2"
             >
               <Item
-                :title="isExpired(settings.character?.Ped || 0) ? 'Ped' : 'Ped até'"
+                :title="
+                  isExpired(settings.character?.Ped || 0) ? 'Ped' : 'Ped até'
+                "
                 :icon="Face"
                 >{{
                   isExpired(settings.character?.Ped || 0)
@@ -250,7 +273,9 @@ onMounted(() => {
       <p class="text-center text-white/50">
         Deseja confirmar a compra de um slot extra por
         <span class="font-medium text-white">
-          <Gemstone class="size-4 inline -mt-1 mr-1" />{{ money(settings.slotPrice) }}</span
+          <Gemstone class="size-4 inline -mt-1 mr-1" />{{
+            money(settings.slotPrice)
+          }}</span
         >?
       </p>
     </Dialog>
