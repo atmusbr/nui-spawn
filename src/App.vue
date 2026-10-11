@@ -21,6 +21,21 @@ const pedPrice = ref(0);
 const requesting = ref(false);
 const showDialog = ref(false);
 
+const applyConfig = (payload = {}) => {
+  const { SlotPrice, Slots, Gemstone, Characters } = payload;
+  settings.slots = Slots ?? 0;
+  settings.gemstone = Gemstone ?? 0;
+  settings.characters = Array.isArray(Characters) ? Characters : [];
+  settings.slotPrice = SlotPrice ?? 0;
+  settings.selectedCharacter = 0;
+  settings.selectedLocation = 0;
+  settings.locations = [];
+  settings.display = true;
+  showDialog.value = false;
+  requesting.value = false;
+  router.push({ name: "Select" });
+};
+
 const setDialog = (value) => {
   showDialog.value = value;
 };
@@ -54,6 +69,7 @@ useNuiEvent("Request", (e) => {
   pedPrice.value = e;
   setDialog(true);
 });
+useNuiEvent("Config", applyConfig);
 useNuiEvent("Notify", (e) => {
   const { Title, Message, Type } = e;
   notify({ type: Type, title: Title, text: Message });
@@ -85,13 +101,7 @@ onMounted(() => {
   });
   fetchNui("Config")
     .then((res) => {
-      if (!res) return;
-      const { SlotPrice, Slots, Gemstone, Characters } = res;
-      settings.slots = Slots;
-      settings.gemstone = Gemstone;
-      settings.characters = Characters;
-      settings.slotPrice = SlotPrice;
-      router.push({ name: "Select" });
+      if (res) applyConfig(res);
     })
     .finally(() => (settings.display = true));
 });
