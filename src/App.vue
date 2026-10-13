@@ -28,6 +28,7 @@ const applyConfig = (payload = {}) => {
   settings.characters = Array.isArray(Characters) ? Characters : [];
   settings.slotPrice = SlotPrice ?? 0;
   settings.selectedCharacter = 0;
+  settings.transitioning = true;
   settings.selectedLocation = 0;
   settings.locations = [];
   settings.display = true;
@@ -70,6 +71,9 @@ useNuiEvent("Request", (e) => {
   setDialog(true);
 });
 useNuiEvent("Config", applyConfig);
+useNuiEvent("Transition", (payload) => {
+  settings.transitioning = Boolean(payload?.Busy);
+});
 useNuiEvent("Notify", (e) => {
   const { Title, Message, Type } = e;
   notify({ type: Type, title: Title, text: Message });

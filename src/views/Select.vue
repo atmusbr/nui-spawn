@@ -22,8 +22,11 @@ const router = useRouter();
 const settings = useSettingsStore();
 const buying = ref(false);
 const showDialog = ref(false);
+const switching = ref(false);
+const isLocked = () => switching.value || settings.transitioning;
 
 const setDialog = (value) => {
+  if (isLocked()) return;
   showDialog.value = value;
 };
 const buySlot = () => {
@@ -42,17 +45,32 @@ const buySlot = () => {
     });
 };
 const goCreate = () => {
+  if (isLocked()) return;
   router.push({ name: "Create" });
 };
 const choose = () => {
+	if (isLocked()) return;
   if (settings.character)
     fetchNui("CharacterChosen", { Passport: settings.character.Passport });
 };
-const selectCharacter = (index) => {
-  if (settings.characters[index] && settings.selectedCharacter !== index) {
-    settings.selectedCharacter = index;
-    if (settings.character)
-      fetchNui("SwitchCharacter", { Passport: settings.character.Passport });
+const selectCharacter = async (index) => {
+  if (
+    isLocked() ||
+    !settings.characters[index] ||
+    settings.selectedCharacter === index
+  ) return;
+
+  const previousIndex = settings.selectedCharacter;
+  const selected = settings.characters[index];
+  settings.selectedCharacter = index;
+  switching.value = true;
+  try {
+    const response = await fetchNui("SwitchCharacter", {
+      Passport: selected.Passport,
+    });
+    if (!response) settings.selectedCharacter = previousIndex;
+  } finally {
+    switching.value = false;
   }
 };
 
@@ -120,6 +138,7 @@ onMounted(() => {
                 v-if="settings.characters[slot - 1]"
                 :class="[
                   'w-full font-medium flex items-center justify-between gap-2 bg-from/60 rounded-lg py-5 px-4 transition-colors',
+    isLocked() ? 'pointer-events-none opacity-60' : '',
                   settings.selectedCharacter === slot - 1
                     ? theme.grayscale
                       ? 'bg-white text-from'
@@ -135,7 +154,10 @@ onMounted(() => {
               </div>
               <div
                 v-else-if="slot <= settings.slots"
-                class="w-full font-medium flex items-center justify-between gap-2 bg-from/40 rounded-lg py-5 px-4 transition cursor-pointer hover:bg-from/80"
+                :class="[
+                  'w-full font-medium flex items-center justify-between gap-2 bg-from/40 rounded-lg py-5 px-4 transition cursor-pointer hover:bg-from/80',
+                  isLocked() ? 'pointer-events-none opacity-60' : '',
+                ]"
                 @click="goCreate"
               >
                 <p>Criar um novo personagem</p>
@@ -174,7 +196,10 @@ onMounted(() => {
             <div v-if="settings.characters.length >= 5" class="relative w-full">
               <div
                 v-if="settings.characters.length < settings.slots"
-                class="w-full font-medium flex items-center justify-between gap-2 bg-from/40 rounded-lg py-5 px-4 transition cursor-pointer hover:bg-from/80"
+                :class="[
+                  'w-full font-medium flex items-center justify-between gap-2 bg-from/40 rounded-lg py-5 px-4 transition cursor-pointer hover:bg-from/80',
+                  isLocked() ? 'pointer-events-none opacity-60' : '',
+                ]"
                 @click="goCreate"
               >
                 <p>Criar um novo personagem</p>
@@ -252,7 +277,8 @@ onMounted(() => {
               >
             </div>
             <button
-              class="mt-auto ml-auto w-56 flex items-center justify-center h-14 rounded-lg bg-accept-background transition-colors hover:bg-accept-backgroundHover"
+              class="mt-auto ml-auto w-56 flex items-center justify-center h-14 rounded-lg bg-accept-background transition-colors hover:bg-accept-backgroundHover disabled:opacity-60 disabled:cursor-not-allowed"
+              :disabled="isLocked()"
               @click="choose"
             >
               Selecionar
